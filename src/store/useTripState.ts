@@ -2,6 +2,9 @@ import { create } from "zustand";
 import { CurrentTripInfoState } from "../types";
 
 export const useTripState = create<CurrentTripInfoState>((set) => ({
+  sortBy: null,
+  setSort: (sortingMethod) => set({ sortBy: sortingMethod }),
+
   places: [],
   setPlaces: (fetchedPlaces) => set({ places: fetchedPlaces }),
 

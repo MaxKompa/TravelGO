@@ -91,10 +91,12 @@ export type UserInfoState = {
 export type CurrentTripInfoState = {
   selectedLocations: LocationListItem[];
   places: LocationListItem[];
+  sortBy: string | null;
 
   setPlaces: (fetchedPlaces: LocationListItem[]) => void;
   addLocation: (newLocation: LocationListItem) => void;
   removeLocation: (removableId: number) => void;
+  setSort: (sortMethod: string | null) => void;
 };
 
 export type LocationListItem = {
@@ -133,4 +135,5 @@ export type NavButtonProps = {
   height: number;
   width: number;
   setTripMethod: React.Dispatch<React.SetStateAction<string>>;
+  tripMethod: string;
 };

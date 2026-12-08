@@ -12,6 +12,7 @@ import Animated, {
   useSharedValue,
   withSpring,
 } from "react-native-reanimated";
+import LocationsSorting from "../../src/components/LocationsSorting";
 import { LocationListItem, OperationHours } from "../../src/types";
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
@@ -84,9 +85,12 @@ export default function Locations() {
   return (
     <Background>
       <Header text="Locations"></Header>
+
       {locationList && locationList.length > 0 && (
         <>
           <View style={styles.headerBuffer}></View>
+          <LocationsSorting />
+
           <FlatList
             data={locationList}
             renderItem={renderItem}

@@ -14,6 +14,7 @@ import Header from "../../src/components/Header";
 
 export default function Themes() {
   const addSearchedPlaces = useTripState((state) => state.setPlaces);
+  const sortBy = useTripState((state) => state.sortBy);
 
   const [isLoading, setIsLoading] = useState(false);
 
@@ -45,6 +46,10 @@ export default function Themes() {
       end_datetime: endTrip,
       theme: selectedTheme,
       user_location: userLocation,
+      max_price: 150,
+      min_google_rating: 3.0,
+      max_distance_km: 4.0,
+      sort_by: sortBy,
     };
 
     // функция отправки данных с формы ввода на сервер
