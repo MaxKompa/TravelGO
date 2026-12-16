@@ -1,8 +1,9 @@
 import Background from "@/src/components/Background";
 import ThemeCard from "@/src/components/ThemeCard";
+import { useAuthState } from "@/src/store/useAuthState";
 import { useTripState } from "@/src/store/useTripState";
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, Alert, StyleSheet, View } from "react-native";
 import Animated, {
   useAnimatedStyle,
@@ -15,6 +16,7 @@ import Header from "../../src/components/Header";
 export default function Themes() {
   const addSearchedPlaces = useTripState((state) => state.setPlaces);
   const sortBy = useTripState((state) => state.sortBy);
+  const ACCESS_TOKEN = useAuthState((state) => state.access_token);
 
   const [isLoading, setIsLoading] = useState(false);
 
@@ -29,6 +31,62 @@ export default function Themes() {
   const { country, city, startTrip, endTrip } = useLocalSearchParams();
   const router = useRouter();
 
+  //тестовый юзэффект на получение ревью
+  const TEST_LOCATION_ID = 330;
+
+  useEffect(() => {
+    const fetchReviews = async () => {
+      try {
+        const response = await fetch(
+          `http://100.74.232.9:8000/api/locations/${TEST_LOCATION_ID}/reviews`,
+        );
+        const data = await response.json();
+        console.log(
+          "Reviews status:",
+          response.status,
+          JSON.stringify(data, null, 2),
+        );
+      } catch (error) {
+        console.error("Reviews error:", error);
+      }
+    };
+
+    fetchReviews();
+  }, []);
+
+  //тестовый юзэффект для оставления ревью под местом
+  useEffect(() => {
+    const postLocationRate = async () => {
+      try {
+        const response = await fetch(
+          `http://100.74.232.9:8000/api/locations/${TEST_LOCATION_ID}/rate`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${ACCESS_TOKEN}`,
+            },
+            body: JSON.stringify({
+              rating: 5,
+              comment: "Тестовый отзыв",
+            }),
+          },
+        );
+
+        const data = await response.json();
+        console.log(
+          "Rate status:",
+          response.status,
+          JSON.stringify(data, null, 2),
+        );
+      } catch (error) {
+        console.error("Rate error:", error);
+      }
+    };
+
+    postLocationRate();
+  }, []);
+
   const handleSelectTheme = async (selectedTheme: string) => {
     if (!city || !country || !startTrip || !endTrip) {
       Alert.alert("Missing Data", "Please fill in all the fields in the form!");
@@ -37,7 +95,6 @@ export default function Themes() {
     }
 
     const userLocation = Intl.DateTimeFormat().resolvedOptions().timeZone; // переменная с локацией пользователя !
-
     // объект отправляемый в бекенд
     const fullTripData = {
       country: country,

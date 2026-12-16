@@ -22,13 +22,6 @@ export default function AnimatedTabIcon({
 
   const progress = useSharedValue(0);
 
-  // useAnimatedReaction(
-  //   () => progress.value,
-  //   (value) => {
-  //     console.log(value);
-  //   },
-  // );
-
   useEffect(() => {
     progress.value = withTiming(isFocused ? 1 : 0, {
       duration: 100,

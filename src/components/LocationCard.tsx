@@ -26,6 +26,10 @@ export default function LocationCard({
   priceAvg,
   todaySchedule,
   id,
+  phone,
+  address,
+  reviews_count,
+  website,
 }: LocationCardProps) {
   const [isExpanded, setIsExpanded] = useState(false);
   const [buttonSwap, setButtonSwap] = useState(true); //true = More Info; false = Close;
@@ -66,7 +70,7 @@ export default function LocationCard({
   });
 
   const animatedCardWrapper = useAnimatedStyle(() => {
-    const heightPcs = interpolate(progress.value, [0, 1], [430, 470]);
+    const heightPcs = interpolate(progress.value, [0, 1], [430, 900]);
     return {
       height: heightPcs,
     };
@@ -110,16 +114,45 @@ export default function LocationCard({
       </Animated.View>
       <Animated.View style={[styles.infoConteiner, animatedInfoBlock]}>
         <View style={styles.infoBlock}>
-          <Text style={styles.infoLable}>{`Discription: ${discription}`}</Text>
-          <Text style={styles.infoText}>{`Rating: ${rating}`}</Text>
-          <Text style={styles.infoLable}>Open time:</Text>
+          <Text
+            style={[styles.infoLable, { marginTop: 10 }]}
+          >{`Rating: ${rating} (${reviews_count})`}</Text>
+          <Text style={[styles.infoLable, { marginBottom: 0 }]}>
+            Open hours:
+          </Text>
           {/* сегодняшнее или все доступное расписание  */}
           {isExpanded ? (
             <View style={{ width: "95%" }}>
               {clearFullSchedule(fullSchedule)}
+
+              <Text
+                style={[styles.infoLable, { marginTop: 10, marginBottom: 0 }]}
+              >{`Discription: `}</Text>
+              <Text style={styles.infoText}>{discription}</Text>
+
+              <Text
+                selectable={true}
+                style={[styles.infoText, { marginTop: 10, marginBottom: 10 }]}
+              >
+                <Text style={[styles.infoLable]}>{`Tel: `}</Text>
+                <Text>{phone}</Text>
+              </Text>
+
+              {website && (
+                <View>
+                  <Text style={[styles.infoLable, { marginBottom: 0 }]}>
+                    WebSite Link:
+                  </Text>
+                  <Text selectable={true}>{website}</Text>
+                </View>
+              )}
+              <Text
+                selectable={true}
+                style={[styles.infoText, { marginTop: 10 }]}
+              >{`Adress: ${address}`}</Text>
             </View>
           ) : (
-            <Text style={styles.infoText}>{todaySchedule} </Text>
+            <Text style={styles.infoText}>{todaySchedule}</Text>
           )}
 
           <Pressable
@@ -205,6 +238,7 @@ const styles = StyleSheet.create({
   infoLable: {
     fontSize: 17,
     fontFamily: "Text",
+    marginBottom: 10,
   },
 
   infoText: {

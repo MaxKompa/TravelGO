@@ -23,7 +23,7 @@ export default function LoactionsSorting() {
         }}
       >
         <Text style={[styles.text, { marginLeft: 10, fontSize: 17 }]}>
-          Sorted by:{" "}
+          Sorted by:
         </Text>
         <Dropdown
           style={styles.dropdown}
@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
   sortingMenuBackground: {
     width: "100%",
     height: 70,
-    marginTop: 100,
+
     justifyContent: "center",
     alignItems: "flex-start",
     textAlign: "center",

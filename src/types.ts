@@ -108,6 +108,10 @@ export type LocationListItem = {
   price_avg: number;
   latitude: number;
   longitude: number;
+  phone: string;
+  address: string;
+  google_reviews_count: number;
+  website: string;
   hours: {
     day: string;
     open_time?: string;
@@ -124,6 +128,10 @@ export type LocationCardProps = {
   priceAvg: number;
   id: number;
   fullSchedule: OperationHours[];
+  phone: string;
+  address: string;
+  reviews_count: number;
+  website: string;
 };
 
 export type addButtonProp = {

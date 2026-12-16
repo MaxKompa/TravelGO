@@ -67,6 +67,10 @@ export default function Locations() {
         priceAvg={item.price_avg}
         id={item.id}
         fullSchedule={formattedFullSchedule}
+        phone={item.phone}
+        address={item.address}
+        reviews_count={item.google_reviews_count}
+        website={item.website}
       />
     );
   };
