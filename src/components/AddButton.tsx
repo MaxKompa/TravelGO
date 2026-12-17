@@ -83,7 +83,7 @@ export default function AddButton({ cardId }: addButtonProp) {
 const styles = StyleSheet.create({
   addButton: {
     width: "100%",
-    height: "70%",
+    height: 80,
     backgroundColor: Colors.button1,
     justifyContent: "center",
     alignItems: "center",

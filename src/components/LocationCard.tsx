@@ -13,6 +13,7 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from "react-native-reanimated";
+import CommentButton from "../components/CommentButton";
 import { Colors } from "../theme";
 import { LocationCardProps, OperationHours } from "../types";
 import AddButton from "./AddButton";
@@ -172,6 +173,7 @@ export default function LocationCard({
           </Pressable>
         </View>
         <View style={styles.buttonArea}>
+          {isExpanded && <CommentButton cardId={id} />}
           <AddButton cardId={id} />
         </View>
       </Animated.View>
@@ -232,7 +234,10 @@ const styles = StyleSheet.create({
 
   buttonArea: {
     flex: 1,
-    justifyContent: "center",
+    justifyContent: "flex-end",
+    flexDirection: "column",
+    paddingBottom: 20,
+    gap: 20,
   },
 
   infoLable: {
